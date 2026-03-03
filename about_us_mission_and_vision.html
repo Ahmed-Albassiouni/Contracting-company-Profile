@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Construction &amp; Finishing Co. - About Us</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        secondary: "#617589",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px",
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="shared/branding.css" rel="stylesheet" />
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navbar -->
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md px-10 py-3">
+            <div class="flex items-center gap-4">
+                <div class="size-8 text-primary flex items-center justify-center">
+                    <!-- <span class="material-symbols-outlined text-3xl">construction</span> -->
+                <!-- </div>
+                <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">
+                    Construction &amp; Finishing Co.</h2>
+            </div> -->
+            <!-- <div class="flex flex-1 justify-end gap-8">
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Home</a>
+                    <a class="text-slate-900 dark:text-white font-bold text-sm leading-normal" href="#">About Us</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Services</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Projects</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Contact</a>
+                </nav> -->
+                <!-- <button
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-blue-600 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors shadow-lg shadow-blue-500/20">
+                    <span class="truncate">Get Quote</span>
+                </button> -->
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-grow flex justify-center py-12 px-4 md:px-10 lg:px-20">
+            <div class="flex flex-col max-w-[1200px] w-full gap-16">
+                <!-- Hero / Intro Section -->
+                <section
+                    class="relative overflow-hidden rounded-xl bg-slate-900 text-white p-10 md:p-16 flex flex-col justify-center items-start min-h-[300px]"
+                    data-alt="Modern building construction site with cranes"
+                    style="background-image: linear-gradient(to right, rgba(16, 25, 34, 0.95), rgba(19, 127, 236, 0.8)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCeCfAgpNR4gl7RO-b27Eem6BBdqe_NUXwDjULEu5Su91zp8QJQ1mVC6Uv0588tCeqgCtRz8b4nOL-K4w_y06CV5201eyZmIlH9jqJTPAcpppzxkE2IyC2Jo3JlCZ7VyYA-4StaWnQARkma-5yxCVcL5gPqVk7hk5e6-eaaVaUSJB-IVhECqdfmnFh0N_EOqmyoe0iTFELBlGohifTx5aSRVRpZ2MDxU0G-cd2fz5OYZDRDi6N8mn6R2IV6KIQwJ6UTXNc9gzloWbk'); background-size: cover; background-position: center;">
+                    <div class="z-10 max-w-2xl">
+                        <span
+                            class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-primary uppercase bg-white rounded-full">Since
+                            2023</span>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">Building Dreams,
+                            <br /><span class="text-primary-light text-blue-300">Finishing Reality.</span></h1>
+                        <p class="text-lg md:text-xl text-slate-200 max-w-xl leading-relaxed">
+                            Your trusted partner for high-quality construction, interior finishing, and maintenance
+                            solutions tailored to your vision.
+                        </p>
+                    </div>
+                    <!-- Decorative Pattern -->
+                    <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                        <svg height="400" viewbox="0 0 200 200" width="400" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M42.7,-62.9C50.9,-52.8,50.1,-34.4,51.7,-19.2C53.4,-4,57.4,8,54.6,18.7C51.8,29.4,42.2,38.8,31.6,45.9C21,53,9.3,57.8,-3.8,63.1C-17,68.4,-31.6,74.1,-43.3,67.6C-55,61.1,-63.9,42.3,-68.8,22.6C-73.7,2.8,-74.7,-17.9,-65.7,-33.1C-56.7,-48.3,-37.7,-58,-20.9,-63.9C-4.1,-69.8,12.7,-71.9,28.6,-68.9L42.7,-62.9Z"
+                                fill="#FFFFFF" transform="translate(100 100)"></path>
+                        </svg>
+                    </div>
+                </section>
+                <!-- Two Column Layout: About & Mission/Vision -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+                    <!-- Left Column: About Us -->
+                    <div class="lg:col-span-7 flex flex-col gap-8">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="h-px w-8 bg-primary"></span>
+                                <span class="text-primary font-bold text-sm tracking-widest uppercase">About Us</span>
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-2">Who We Are
+                            </h2>
+                            <h3 class="text-2xl md:text-3xl font-bold text-slate-400 dark:text-slate-500 mb-6"
+                                dir="rtl">Who We Are</h3>
+                            <div class="prose prose-lg dark:prose-invert text-slate-600 dark:text-slate-300">
+                                <p class="leading-relaxed mb-6">
+                                    We are a premier light construction and finishing company dedicated to delivering
+                                    top-tier maintenance and renovation solutions. Our expertise spans residential and
+                                    commercial projects, ensuring quality and durability in every corner. With a team of
+                                    skilled engineers and craftsmen, we turn abstract concepts into tangible,
+                                    high-quality structures.
+                                </p>
+                                <p class="leading-relaxed text-right font-medium text-slate-500 dark:text-slate-400"
+                                    dir="rtl">
+                                    We are a leading team in light construction, finishing, and maintenance services,
+                                    delivering reliable quality in every project.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Stats Row -->
+                        <div class="grid grid-cols-3 gap-4 py-8 border-y border-slate-100 dark:border-slate-800">
+                            <div class="flex flex-col">
+                                <span class="text-3xl font-black text-primary">150+</span>
+                                <span class="text-sm text-slate-500 dark:text-slate-400">Projects Completed</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-3xl font-black text-primary">50+</span>
+                                <span class="text-sm text-slate-500 dark:text-slate-400">Expert Staff</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-3xl font-black text-primary">100%</span>
+                                <span class="text-sm text-slate-500 dark:text-slate-400">Client Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Mission & Vision Cards -->
+                    <div class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+                        <!-- Vision Card -->
+                        <div
+                            class="group relative overflow-hidden rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                                <span class="material-symbols-outlined text-9xl text-primary">visibility</span>
+                            </div>
+                            <div class="p-8 relative z-10">
+                                <div
+                                    class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-3xl">visibility</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Our Vision <span
+                                        class="text-slate-400 font-normal text-lg ml-2">| Vision</span></h3>
+                                <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm mb-4">
+                                    To be the most trusted partner in construction finishing, recognized for innovation
+                                    and quality.
+                                </p>
+                                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm text-right italic"
+                                    dir="rtl">
+                                    To be the most trusted partner in construction finishing, recognized for innovation
+                                    and quality.
+                                </p>
+                            </div>
+                            <div
+                                class="h-1 w-0 group-hover:w-full bg-primary transition-all duration-500 absolute bottom-0 left-0">
+                            </div>
+                        </div>
+                        <!-- Mission Card -->
+                        <div
+                            class="group relative overflow-hidden rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                                <span class="material-symbols-outlined text-9xl text-primary">target</span>
+                            </div>
+                            <div class="p-8 relative z-10">
+                                <div
+                                    class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-3xl">track_changes</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Our Mission <span
+                                        class="text-slate-400 font-normal text-lg ml-2">| Mission</span></h3>
+                                <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm mb-4">
+                                    Delivering superior craftsmanship and sustainable maintenance solutions that exceed
+                                    client expectations.
+                                </p>
+                                <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm text-right italic"
+                                    dir="rtl">
+                                    Delivering superior craftsmanship and sustainable maintenance solutions that exceed
+                                    client expectations.
+                                </p>
+                            </div>
+                            <div
+                                class="h-1 w-0 group-hover:w-full bg-primary transition-all duration-500 absolute bottom-0 left-0">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Values Section (Extra Polish) -->
+                <section class="py-10">
+                    <div class="text-center mb-10">
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Our Core Values</h2>
+                        <p class="text-slate-500 dark:text-slate-400 mt-2">The principles that guide every project we
+                            undertake</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div
+                            class="flex flex-col items-center text-center gap-3 p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <div class="p-3 bg-blue-50 dark:bg-slate-700 rounded-full text-primary">
+                                <span class="material-symbols-outlined">verified</span>
+                            </div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Quality</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center gap-3 p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <div class="p-3 bg-blue-50 dark:bg-slate-700 rounded-full text-primary">
+                                <span class="material-symbols-outlined">shield</span>
+                            </div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Safety</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center gap-3 p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <div class="p-3 bg-blue-50 dark:bg-slate-700 rounded-full text-primary">
+                                <span class="material-symbols-outlined">handshake</span>
+                            </div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Integrity</span>
+                        </div>
+                        <div
+                            class="flex flex-col items-center text-center gap-3 p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <div class="p-3 bg-blue-50 dark:bg-slate-700 rounded-full text-primary">
+                                <span class="material-symbols-outlined">lightbulb</span>
+                            </div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">Innovation</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+            <div class="flex flex-col gap-6 px-5 py-10 text-center container mx-auto">
+                <div class="flex flex-wrap items-center justify-center gap-6 md:justify-around">
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-base font-normal leading-normal min-w-40"
+                        href="#">Privacy Policy</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-base font-normal leading-normal min-w-40"
+                        href="#">Terms of Service</a>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                        <span class="material-symbols-outlined text-2xl">public</span>
+                    </a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                        <span class="material-symbols-outlined text-2xl">share</span>
+                    </a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                        <span class="material-symbols-outlined text-2xl">work</span>
+                    </a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#">
+                        <span class="material-symbols-outlined text-2xl">photo_camera</span>
+                    </a>
+                </div>
+                <p class="text-slate-500 dark:text-slate-600 text-sm font-normal leading-normal">© 2023 Construction
+                    &amp; Finishing Co. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <script defer src="shared/site.js"></script>
+</body>
+
+</html>

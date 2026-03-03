@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects Nexa Build</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = { darkMode: "class", theme: { extend: { colors: { primary: "#137fec", "background-light": "#f6f7f8", "background-dark": "#101922" }, fontFamily: { display: ["Inter", "sans-serif"] } } } };
+  </script>
+  <link href="shared/branding.css" rel="stylesheet" />
+  <style>
+    .projects-shell {
+      width: min(1240px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 20px 0 36px
+    }
+
+    .portfolio-hero {
+      border: 1px solid var(--brand-border);
+      border-radius: 20px;
+      background: linear-gradient(130deg, color-mix(in srgb, var(--brand-primary) 13%, var(--brand-surface)) 0%, var(--brand-surface) 65%);
+      padding: 22px;
+      margin-bottom: 16px
+    }
+
+    .focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--brand-primary) 32%, var(--brand-border));
+      background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+      color: var(--brand-primary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px
+    }
+
+    .filter-panel {
+      border: 1px solid var(--brand-border);
+      border-radius: 16px;
+      background: var(--brand-surface);
+      padding: 14px;
+      margin-bottom: 12px
+    }
+
+    .project-chip {
+      border: 1px solid var(--brand-border);
+      background: var(--brand-surface);
+      color: var(--brand-text);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .18s
+    }
+
+    .project-chip:hover {
+      color: var(--brand-primary);
+      border-color: var(--brand-primary)
+    }
+
+    .project-chip.is-active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #fff
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    @media(min-width:780px) {
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    .project-card {
+      border: 1px solid var(--brand-border);
+      border-radius: 16px;
+      background: var(--brand-surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all .2s
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--brand-primary) 45%, var(--brand-border));
+      box-shadow: 0 14px 28px rgba(15, 23, 42, .1)
+    }
+
+    .project-card.is-hidden {
+      display: none !important
+    }
+
+    .compare {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--brand-border) 84%, transparent);
+      background: #dfe6ef;
+      aspect-ratio: 16/9
+    }
+
+    .compare .base,
+    .compare .ov,
+    .compare .ov img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .compare .base img,
+    .compare .ov img {
+      object-fit: cover
+    }
+
+    .compare .ov {
+      width: 50%;
+      overflow: hidden
+    }
+
+    .compare .line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #fff;
+      left: 50%;
+      z-index: 10
+    }
+
+    .compare .tag {
+      position: absolute;
+      top: 9px;
+      z-index: 11;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, .35)
+    }
+
+    .compare .tag.before {
+      inset-inline-start: 9px;
+      background: rgba(2, 6, 23, .6);
+      color: #fff
+    }
+
+    .compare .tag.after {
+      inset-inline-end: 9px;
+      background: rgba(15, 118, 110, .78);
+      color: #ecfeff
+    }
+
+    .compare input {
+      appearance: none;
+      position: absolute;
+      inset-inline: 12px;
+      bottom: 10px;
+      z-index: 12;
+      background: transparent;
+      height: 24px;
+      cursor: ew-resize
+    }
+
+    .compare input::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55)
+    }
+
+    .compare input::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      margin-top: -6px;
+      border: 2px solid #fff;
+      background: var(--brand-primary)
+    }
+
+    .compare input::-moz-range-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55)
+    }
+
+    .compare input::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: var(--brand-primary)
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px
+    }
+
+    .metrics div {
+      border-radius: 10px;
+      border: 1px solid var(--brand-border);
+      background: color-mix(in srgb, var(--brand-surface) 94%, var(--brand-surface-soft));
+      padding: 8px;
+      text-align: center
+    }
+
+    .metrics strong {
+      display: block;
+      color: var(--brand-primary);
+      font-size: 14px;
+      font-weight: 800
+    }
+
+    .metrics span {
+      display: block;
+      color: var(--brand-muted);
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .empty {
+      border: 1px dashed var(--brand-border);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--brand-surface) 90%, var(--brand-surface-soft));
+      color: var(--brand-muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px
+    }
+
+    @media(max-width:860px) {
+      .projects-shell {
+        width: min(1240px, calc(100% - 16px))
+      }
+
+      .portfolio-hero {
+        padding: 14px
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+    <header class="site-header-placeholder"></header>
+
+    <main class="projects-shell flex-1" data-projects-page data-page-title-en="Project Portfolio - Nexa Build"
+      data-page-title-ar="معرض المشاريع - نيكسا بيلد">
+      <section class="portfolio-hero">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <span id="projects-focus" class="focus-badge" data-i18n-en="Service Focus: All Contracting Services"
+              data-i18n-ar="التركيز الحالي: جميع خدمات المقاولات">Service Focus: All Contracting Services</span>
+            <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-[-0.03em]"
+              data-i18n-en="Performance-Driven Project Portfolio" data-i18n-ar="معرض مشاريع قائم على الأداء">
+              Performance-Driven Project Portfolio</h1>
+            <p id="projects-hero-desc" class="text-sm md:text-lg leading-8 text-slate-600 dark:text-slate-300"
+              data-i18n-en="Explore before-and-after transformations that show how we increase asset value, accelerate delivery, and improve operational reliability."
+              data-i18n-ar="استعرض تحولات قبل وبعد توضح كيف نرفع قيمة الأصول ونسرع التنفيذ ونعزز موثوقية التشغيل.">
+              Explore before-and-after transformations that show how we increase asset value, accelerate delivery, and
+              improve operational reliability.</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="services_maintenance_works.html"
+                class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg bg-primary text-white font-bold text-sm hover:opacity-90"
+                data-i18n-en="Browse Services" data-i18n-ar="استعرض الخدمات">Browse Services</a>
+              <a href="contact_us_and_social_media.html"
+                class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg border border-slate-300 dark:border-slate-700 font-bold text-sm hover:border-primary hover:text-primary"
+                data-i18n-en="Request Similar Project" data-i18n-ar="اطلب مشروعا مشابها">Request Similar Project</a>
+            </div>
+            <div id="projects-hero-location"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300"
+              data-i18n-en="Riyadh, Saudi Arabia" data-i18n-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="compare" data-compare>
+              <div class="base"><img id="hero-before-image" src="assets/projects/preventive-maintenance-before.svg"
+                  alt="Project before execution" loading="eager" decoding="async" /></div>
+              <div class="ov" data-after-wrap><img id="hero-after-image"
+                  src="assets/projects/preventive-maintenance-after.svg" alt="Project after execution" loading="eager"
+                  decoding="async" /></div>
+              <div class="line" data-compare-divider></div>
+              <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span>
+              <span class="tag after" data-i18n-en="After" data-i18n-ar="بعد">After</span>
+              <input type="range" min="0" max="100" value="52" data-compare-range />
+            </div>
+            <h2 id="projects-hero-title" class="mt-3 text-xl font-black"
+              data-i18n-en="Retail HVAC Stabilization Program" data-i18n-ar="برنامج استقرار تكييف المركز التجاري">Retail
+              HVAC Stabilization Program</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="filter-panel">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="project-chip is-active" data-project-filter="all" data-i18n-en="All Categories"
+              data-i18n-ar="كل الأقسام">All Categories</button>
+            <button type="button" class="project-chip" data-project-filter="maintenance" data-i18n-en="Maintenance"
+              data-i18n-ar="الصيانة">Maintenance</button>
+            <button type="button" class="project-chip" data-project-filter="finishing" data-i18n-en="Finishing"
+              data-i18n-ar="التشطيبات">Finishing</button>
+            <button type="button" class="project-chip" data-project-filter="construction" data-i18n-en="Construction"
+              data-i18n-ar="المقاولات">Construction</button>
+            <button type="button" class="project-chip" data-project-filter="mep" data-i18n-en="MEP"
+              data-i18n-ar="الأعمال الكهروميكانيكية">MEP</button>
+            <button type="button" class="project-chip" data-project-filter="renovation" data-i18n-en="Renovation"
+              data-i18n-ar="التجديد">Renovation</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-2 text-xs font-bold text-slate-600 dark:text-slate-300"><span
+                data-i18n-en="Filter by specific service" data-i18n-ar="فلترة حسب الخدمة المحددة">Filter by specific
+                service</span>
+              <select id="project-service-filter"
+                class="h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-800 dark:text-slate-100 focus:border-primary focus:ring-primary">
+                <option value="all" data-i18n-en="All Services" data-i18n-ar="كل الخدمات">All Services</option>
+                <option value="preventive-maintenance" data-i18n-en="Preventive Maintenance"
+                  data-i18n-ar="الصيانة الوقائية">Preventive Maintenance</option>
+                <option value="emergency-response" data-i18n-en="Emergency Response" data-i18n-ar="الاستجابة الطارئة">
+                  Emergency Response</option>
+                <option value="premium-fitout" data-i18n-en="Premium Fit-Out" data-i18n-ar="التشطيب الفاخر">Premium
+                  Fit-Out</option>
+                <option value="gypsum-ceiling" data-i18n-en="Gypsum & Ceiling" data-i18n-ar="الجبس والأسقف">Gypsum &
+                  Ceiling</option>
+                <option value="light-construction" data-i18n-en="Light Construction" data-i18n-ar="المقاولات الخفيفة">
+                  Light Construction</option>
+                <option value="facade-repair" data-i18n-en="Facade Repair" data-i18n-ar="إصلاح الواجهات">Facade Repair
+                </option>
+                <option value="mep-integration" data-i18n-en="MEP Integration"
+                  data-i18n-ar="تكامل الأعمال الكهروميكانيكية">MEP Integration</option>
+                <option value="renovation-redesign" data-i18n-en="Renovation & Redesign"
+                  data-i18n-ar="التجديد وإعادة التصميم">Renovation & Redesign</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-2 text-xs font-bold text-slate-600 dark:text-slate-300"><span
+                data-i18n-en="Search projects" data-i18n-ar="ابحث في المشاريع">Search projects</span>
+              <input id="project-search" type="search"
+                class="h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-800 dark:text-slate-100 focus:border-primary focus:ring-primary"
+                data-ph-en="Search by project title, scope, or location..."
+                data-ph-ar="ابحث باسم المشروع أو النطاق أو الموقع..."
+                placeholder="Search by project title, scope, or location..." />
+            </label>
+          </div>
+          <p id="projects-status" class="text-sm font-semibold text-slate-600 dark:text-slate-300"
+            data-i18n-en="8 projects match your filters." data-i18n-ar="يوجد 8 مشاريع تطابق الفلاتر.">8 projects match
+            your filters.</p>
+        </div>
+      </section>
+
+      <div id="projects-empty" class="empty" hidden
+        data-i18n-en="No projects matched the selected filters. Try another category, service, or keyword."
+        data-i18n-ar="لا توجد مشاريع مطابقة للفلاتر الحالية. جرّب قسمًا أو خدمة أو كلمة بحث أخرى.">No projects matched
+        the selected filters. Try another category, service, or keyword.</div>
+
+      <section class="project-grid">
+        <article class="project-card" data-project-card data-category="maintenance"
+          data-service="preventive-maintenance" data-tags="retail hvac maintenance preventive riyadh"
+          data-before="assets/projects/preventive-maintenance-before.svg"
+          data-after="assets/projects/preventive-maintenance-after.svg"
+          data-title-en="Retail HVAC Stabilization Program" data-title-ar="برنامج استقرار تكييف المركز التجاري"
+          data-story-en="Reduced unplanned HVAC downtime by 42% through a preventive maintenance cycle and predictive inspection matrix."
+          data-story-ar="خفضنا التوقفات غير المخططة لأنظمة التكييف بنسبة 42% عبر دورة صيانة وقائية ومصفوفة فحص تنبؤية."
+          data-location-en="Riyadh, Saudi Arabia" data-location-ar="الرياض، المملكة العربية السعودية">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/preventive-maintenance-before.svg"
+                alt="Before maintenance upgrade" loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/preventive-maintenance-after.svg"
+                alt="After maintenance upgrade" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="50"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Maintenance"
+              data-i18n-ar="الصيانة">Maintenance</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Riyadh, Saudi Arabia"
+              data-i18n-ar="الرياض، المملكة العربية السعودية">Riyadh, Saudi Arabia</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Retail HVAC Stabilization Program"
+            data-i18n-ar="برنامج استقرار تكييف المركز التجاري">Retail HVAC Stabilization Program</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Reduced unplanned HVAC downtime by 42% through a preventive maintenance cycle and predictive inspection matrix."
+            data-i18n-ar="خفضنا التوقفات غير المخططة لأنظمة التكييف بنسبة 42% عبر دورة صيانة وقائية ومصفوفة فحص تنبؤية.">
+            Reduced unplanned HVAC downtime by 42% through a preventive maintenance cycle and predictive inspection
+            matrix.</p>
+          <div class="metrics">
+            <div><strong>42%</strong><span data-i18n-en="Downtime Cut" data-i18n-ar="خفض التوقفات">Downtime Cut</span>
+            </div>
+            <div><strong>9 wks</strong><span data-i18n-en="Delivery" data-i18n-ar="مدة التنفيذ">Delivery</span></div>
+            <div><strong>98%</strong><span data-i18n-en="SLA Compliance" data-i18n-ar="الالتزام التشغيلي">SLA
+                Compliance</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="maintenance" data-service="emergency-response"
+          data-tags="emergency tower recovery mechanical room jeddah"
+          data-before="assets/projects/emergency-response-before.svg"
+          data-after="assets/projects/emergency-response-after.svg" data-title-en="Tower Mechanical Emergency Recovery"
+          data-title-ar="استعادة غرفة الميكانيكا الطارئة للبرج"
+          data-story-en="Executed emergency containment, system isolation, and recovery commissioning to restore safe operation in record time."
+          data-story-ar="نفذنا احتواءً طارئًا وعزلًا للأنظمة وتشغيلًا استرجاعيًا لإعادة التشغيل الآمن في وقت قياسي."
+          data-location-en="Jeddah, Saudi Arabia" data-location-ar="جدة، المملكة العربية السعودية">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/emergency-response-before.svg" alt="Before emergency recovery"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/emergency-response-after.svg"
+                alt="After emergency recovery" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="54"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Maintenance"
+              data-i18n-ar="الصيانة">Maintenance</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Jeddah, Saudi Arabia"
+              data-i18n-ar="جدة، المملكة العربية السعودية">Jeddah, Saudi Arabia</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Tower Mechanical Emergency Recovery"
+            data-i18n-ar="استعادة غرفة الميكانيكا الطارئة للبرج">Tower Mechanical Emergency Recovery</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Executed emergency containment, system isolation, and recovery commissioning to restore safe operation in record time."
+            data-i18n-ar="نفذنا احتواءً طارئًا وعزلًا للأنظمة وتشغيلًا استرجاعيًا لإعادة التشغيل الآمن في وقت قياسي.">
+            Executed emergency containment, system isolation, and recovery commissioning to restore safe operation in
+            record time.</p>
+          <div class="metrics">
+            <div><strong>36 hrs</strong><span data-i18n-en="Initial Response" data-i18n-ar="الاستجابة الأولية">Initial
+                Response</span></div>
+            <div><strong>11 days</strong><span data-i18n-en="Full Recovery" data-i18n-ar="الاستعادة الكاملة">Full
+                Recovery</span></div>
+            <div><strong>0</strong><span data-i18n-en="Safety Incidents" data-i18n-ar="حوادث السلامة">Safety
+                Incidents</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="finishing" data-service="premium-fitout"
+          data-tags="fitout interior finishing office headquarters"
+          data-before="assets/projects/premium-fitout-before.svg" data-after="assets/projects/premium-fitout-after.svg"
+          data-title-en="Headquarters Premium Fit-Out" data-title-ar="تشطيب المقر الرئيسي الفاخر"
+          data-story-en="Transformed a raw shell into a branded workspace aligned with client identity and high-performance operations."
+          data-story-ar="حوّلنا مساحة خام إلى مقر عمل متكامل يعكس هوية العميل ويدعم التشغيل عالي الأداء."
+          data-location-en="Khobar, Saudi Arabia" data-location-ar="الخبر، المملكة العربية السعودية">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/premium-fitout-before.svg" alt="Before premium fitout"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/premium-fitout-after.svg"
+                alt="After premium fitout" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="48"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Finishing"
+              data-i18n-ar="التشطيبات">Finishing</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Khobar, Saudi Arabia"
+              data-i18n-ar="الخبر، المملكة العربية السعودية">Khobar, Saudi Arabia</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Headquarters Premium Fit-Out"
+            data-i18n-ar="تشطيب المقر الرئيسي الفاخر">Headquarters Premium Fit-Out</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Transformed a raw shell into a branded workspace aligned with client identity and high-performance operations."
+            data-i18n-ar="حوّلنا مساحة خام إلى مقر عمل متكامل يعكس هوية العميل ويدعم التشغيل عالي الأداء.">Transformed a
+            raw shell into a branded workspace aligned with client identity and high-performance operations.</p>
+          <div class="metrics">
+            <div><strong>31%</strong><span data-i18n-en="Space Efficiency" data-i18n-ar="تحسين كفاءة المساحة">Space
+                Efficiency</span></div>
+            <div><strong>14 wks</strong><span data-i18n-en="Delivery" data-i18n-ar="مدة التنفيذ">Delivery</span></div>
+            <div><strong>A+</strong><span data-i18n-en="Client Score" data-i18n-ar="تقييم العميل">Client Score</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="finishing" data-service="gypsum-ceiling"
+          data-tags="ceiling gypsum lighting acoustic lobby" data-before="assets/projects/gypsum-ceiling-before.svg"
+          data-after="assets/projects/gypsum-ceiling-after.svg" data-title-en="Grand Lobby Ceiling & Lighting"
+          data-title-ar="تنفيذ سقف وإضاءة اللوبي الرئيسي"
+          data-story-en="Delivered a premium gypsum ceiling and layered lighting concept that elevated visitor perception and acoustic comfort."
+          data-story-ar="نفذنا سقف جبس فاخر مع مفهوم إضاءة متعدد الطبقات رفع الانطباع البصري وراحة الصوت داخل اللوبي."
+          data-location-en="Dubai, UAE" data-location-ar="دبي، الإمارات العربية المتحدة">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/gypsum-ceiling-before.svg" alt="Before gypsum works"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/gypsum-ceiling-after.svg" alt="After gypsum works"
+                loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="52"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Finishing"
+              data-i18n-ar="التشطيبات">Finishing</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Dubai, UAE"
+              data-i18n-ar="دبي، الإمارات العربية المتحدة">Dubai, UAE</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Grand Lobby Ceiling & Lighting"
+            data-i18n-ar="تنفيذ سقف وإضاءة اللوبي الرئيسي">Grand Lobby Ceiling & Lighting</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Delivered a premium gypsum ceiling and layered lighting concept that elevated visitor perception and acoustic comfort."
+            data-i18n-ar="نفذنا سقف جبس فاخر مع مفهوم إضاءة متعدد الطبقات رفع الانطباع البصري وراحة الصوت داخل اللوبي.">
+            Delivered a premium gypsum ceiling and layered lighting concept that elevated visitor perception and
+            acoustic comfort.</p>
+          <div class="metrics">
+            <div><strong>27%</strong><span data-i18n-en="Energy Gain" data-i18n-ar="تحسين الطاقة">Energy Gain</span>
+            </div>
+            <div><strong>6 wks</strong><span data-i18n-en="Installation" data-i18n-ar="مدة التنفيذ">Installation</span>
+            </div>
+            <div><strong>4.9/5</strong><span data-i18n-en="User Feedback" data-i18n-ar="رضا المستخدم">User
+                Feedback</span></div>
+          </div>
+        </article>
+        <article class="project-card" data-project-card data-category="construction" data-service="light-construction"
+          data-tags="construction extension villa structure civil works"
+          data-before="assets/projects/light-construction-before.svg"
+          data-after="assets/projects/light-construction-after.svg" data-title-en="Villa Expansion & Structural Upgrade"
+          data-title-ar="توسعة الفيلا وتطوير الهيكل الإنشائي"
+          data-story-en="Built and integrated a new extension block while maintaining safe occupancy and uninterrupted residential use."
+          data-story-ar="نفذنا توسعة إنشائية متكاملة مع الحفاظ على السلامة واستمرارية الاستخدام السكني دون توقف."
+          data-location-en="Dammam, Saudi Arabia" data-location-ar="الدمام، المملكة العربية السعودية">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/light-construction-before.svg"
+                alt="Before construction expansion" loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/light-construction-after.svg"
+                alt="After construction expansion" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="50"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Construction"
+              data-i18n-ar="المقاولات">Construction</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Dammam, Saudi Arabia"
+              data-i18n-ar="الدمام، المملكة العربية السعودية">Dammam, Saudi Arabia</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Villa Expansion & Structural Upgrade"
+            data-i18n-ar="توسعة الفيلا وتطوير الهيكل الإنشائي">Villa Expansion & Structural Upgrade</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Built and integrated a new extension block while maintaining safe occupancy and uninterrupted residential use."
+            data-i18n-ar="نفذنا توسعة إنشائية متكاملة مع الحفاظ على السلامة واستمرارية الاستخدام السكني دون توقف.">Built
+            and integrated a new extension block while maintaining safe occupancy and uninterrupted residential use.</p>
+          <div class="metrics">
+            <div><strong>22%</strong><span data-i18n-en="Area Increase" data-i18n-ar="زيادة المساحة">Area
+                Increase</span></div>
+            <div><strong>10 wks</strong><span data-i18n-en="Execution" data-i18n-ar="مدة التنفيذ">Execution</span></div>
+            <div><strong>100%</strong><span data-i18n-en="Safety Compliance" data-i18n-ar="الامتثال للسلامة">Safety
+                Compliance</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="construction" data-service="facade-repair"
+          data-tags="facade repair waterproofing concrete rehabilitation tower"
+          data-before="assets/projects/facade-repair-before.svg" data-after="assets/projects/facade-repair-after.svg"
+          data-title-en="Commercial Tower Facade Rehabilitation" data-title-ar="إعادة تأهيل واجهات برج تجاري"
+          data-story-en="Repaired facade defects, applied waterproofing, and upgraded envelope durability for long-life performance."
+          data-story-ar="عالجنا عيوب الواجهات وطبقنا أنظمة عزل مائي ورفعنا متانة الغلاف الخارجي لأداء طويل المدى."
+          data-location-en="Abu Dhabi, UAE" data-location-ar="أبوظبي، الإمارات العربية المتحدة">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/facade-repair-before.svg" alt="Before facade repair"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/facade-repair-after.svg" alt="After facade repair"
+                loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="56"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Construction"
+              data-i18n-ar="المقاولات">Construction</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Abu Dhabi, UAE"
+              data-i18n-ar="أبوظبي، الإمارات العربية المتحدة">Abu Dhabi, UAE</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Commercial Tower Facade Rehabilitation"
+            data-i18n-ar="إعادة تأهيل واجهات برج تجاري">Commercial Tower Facade Rehabilitation</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Repaired facade defects, applied waterproofing, and upgraded envelope durability for long-life performance."
+            data-i18n-ar="عالجنا عيوب الواجهات وطبقنا أنظمة عزل مائي ورفعنا متانة الغلاف الخارجي لأداء طويل المدى.">
+            Repaired facade defects, applied waterproofing, and upgraded envelope durability for long-life performance.
+          </p>
+          <div class="metrics">
+            <div><strong>65%</strong><span data-i18n-en="Leak Reduction" data-i18n-ar="خفض التسرب">Leak Reduction</span>
+            </div>
+            <div><strong>12 yrs</strong><span data-i18n-en="Extended Life" data-i18n-ar="إطالة العمر">Extended
+                Life</span></div>
+            <div><strong>8 wks</strong><span data-i18n-en="Delivery" data-i18n-ar="مدة التنفيذ">Delivery</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="mep" data-service="mep-integration"
+          data-tags="mep integration coordination mixed use electrical plumbing hvac"
+          data-before="assets/projects/mep-integration-before.svg"
+          data-after="assets/projects/mep-integration-after.svg" data-title-en="Mixed-Use MEP Coordination Program"
+          data-title-ar="برنامج تنسيق MEP لمشروع متعدد الاستخدام"
+          data-story-en="Eliminated execution clashes across MEP trades and improved commissioning readiness for a mixed-use asset."
+          data-story-ar="ألغينا التعارضات التنفيذية بين أعمال MEP ورفعنا جاهزية التشغيل لمشروع متعدد الاستخدام."
+          data-location-en="Doha, Qatar" data-location-ar="الدوحة، قطر">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/mep-integration-before.svg" alt="Before MEP coordination"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/mep-integration-after.svg"
+                alt="After MEP coordination" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="49"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="MEP"
+              data-i18n-ar="الأعمال الكهروميكانيكية">MEP</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Doha, Qatar"
+              data-i18n-ar="الدوحة، قطر">Doha, Qatar</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Mixed-Use MEP Coordination Program"
+            data-i18n-ar="برنامج تنسيق MEP لمشروع متعدد الاستخدام">Mixed-Use MEP Coordination Program</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Eliminated execution clashes across MEP trades and improved commissioning readiness for a mixed-use asset."
+            data-i18n-ar="ألغينا التعارضات التنفيذية بين أعمال MEP ورفعنا جاهزية التشغيل لمشروع متعدد الاستخدام.">
+            Eliminated execution clashes across MEP trades and improved commissioning readiness for a mixed-use asset.
+          </p>
+          <div class="metrics">
+            <div><strong>-73%</strong><span data-i18n-en="Clashes" data-i18n-ar="التعارضات">Clashes</span></div>
+            <div><strong>5 phases</strong><span data-i18n-en="Sequenced" data-i18n-ar="مراحل التنفيذ">Sequenced</span>
+            </div>
+            <div><strong>1st pass</strong><span data-i18n-en="Commissioning"
+                data-i18n-ar="اجتياز التشغيل">Commissioning</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-project-card data-category="renovation" data-service="renovation-redesign"
+          data-tags="renovation redesign residential interior value engineering"
+          data-before="assets/projects/renovation-redesign-before.svg"
+          data-after="assets/projects/renovation-redesign-after.svg" data-title-en="Residential Renovation Relaunch"
+          data-title-ar="إطلاق جديد لتجديد مشروع سكني"
+          data-story-en="Reconfigured layout, upgraded finishes, and optimized utility flow to increase asset market value and tenant appeal."
+          data-story-ar="أعدنا توزيع المساحات وطورنا التشطيبات وحسنا مسارات الخدمات لرفع القيمة السوقية وجاذبية العقار."
+          data-location-en="Cairo, Egypt" data-location-ar="القاهرة، مصر">
+          <div class="compare" data-compare>
+            <div class="base"><img src="assets/projects/renovation-redesign-before.svg" alt="Before renovation"
+                loading="lazy" decoding="async" /></div>
+            <div class="ov" data-after-wrap><img src="assets/projects/renovation-redesign-after.svg"
+                alt="After renovation" loading="lazy" decoding="async" /></div>
+            <div class="line" data-compare-divider></div>
+            <span class="tag before" data-i18n-en="Before" data-i18n-ar="قبل">Before</span><span class="tag after"
+              data-i18n-en="After" data-i18n-ar="بعد">After</span><input type="range" min="0" max="100" value="53"
+              data-compare-range />
+          </div>
+          <div class="flex items-center justify-between gap-3"><span class="focus-badge" data-i18n-en="Renovation"
+              data-i18n-ar="التجديد">Renovation</span><span
+              class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n-en="Cairo, Egypt"
+              data-i18n-ar="القاهرة، مصر">Cairo, Egypt</span></div>
+          <h3 class="text-lg font-black" data-i18n-en="Residential Renovation Relaunch"
+            data-i18n-ar="إطلاق جديد لتجديد مشروع سكني">Residential Renovation Relaunch</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300"
+            data-i18n-en="Reconfigured layout, upgraded finishes, and optimized utility flow to increase asset market value and tenant appeal."
+            data-i18n-ar="أعدنا توزيع المساحات وطورنا التشطيبات وحسنا مسارات الخدمات لرفع القيمة السوقية وجاذبية العقار.">
+            Reconfigured layout, upgraded finishes, and optimized utility flow to increase asset market value and tenant
+            appeal.</p>
+          <div class="metrics">
+            <div><strong>34%</strong><span data-i18n-en="Value Uplift" data-i18n-ar="ارتفاع القيمة">Value Uplift</span>
+            </div>
+            <div><strong>7 wks</strong><span data-i18n-en="Execution" data-i18n-ar="مدة التنفيذ">Execution</span></div>
+            <div><strong>96%</strong><span data-i18n-en="Owner Approval" data-i18n-ar="رضا المالك">Owner Approval</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section
+        class="mt-6 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 to-transparent p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black mb-2"
+            data-i18n-en="Ready to transform your property with measurable impact?"
+            data-i18n-ar="جاهز لتحويل مشروعك بنتائج قابلة للقياس؟">Ready to transform your property with measurable
+            impact?</h2>
+          <p class="text-slate-600 dark:text-slate-300"
+            data-i18n-en="Share your scope and we will return with a clear delivery roadmap, cost model, and before-and-after expectations."
+            data-i18n-ar="شاركنا نطاق العمل وسنعود إليك بخارطة تنفيذ واضحة ونموذج تكلفة وتوقعات قبل وبعد دقيقة.">Share
+            your scope and we will return with a clear delivery roadmap, cost model, and before-and-after expectations.
+          </p>
+        </div>
+        <a href="contact_us_and_social_media.html"
+          class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg bg-primary text-white font-bold text-sm hover:opacity-90"
+          data-i18n-en="Book a Project Discovery Call" data-i18n-ar="احجز مكالمة اكتشاف المشروع">Book a Project
+          Discovery Call</a>
+      </section>
+    </main>
+
+    <footer
+      class="border-t border-slate-200 dark:border-slate-800 py-7 px-4 text-center text-sm text-slate-500 dark:text-slate-400"
+      data-i18n-en="© 2026 Nexa Build. All rights reserved." data-i18n-ar="© 2026 نيكسا بيلد. جميع الحقوق محفوظة.">©
+      2026 Nexa Build. All rights reserved.</footer>
+  </div>
+
+  <script defer src="shared/site.js"></script>
+  <script defer src="shared/services-projects.js"></script>
+</body>
+
+</html>

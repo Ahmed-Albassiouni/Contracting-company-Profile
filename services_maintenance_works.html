@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services Hub - Nexa Build</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922"
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="shared/branding.css" rel="stylesheet"/>
+  <style>
+    .services-shell {
+      width: min(1240px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 36px;
+    }
+
+    .services-hero {
+      position: relative;
+      border: 1px solid var(--brand-border);
+      background: linear-gradient(130deg, color-mix(in srgb, var(--brand-primary) 15%, var(--brand-surface)) 0%, var(--brand-surface) 62%);
+      border-radius: 22px;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .services-hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--brand-accent) 22%, transparent);
+      inset-inline-end: -130px;
+      bottom: -180px;
+      filter: blur(10px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .service-chip {
+      border: 1px solid var(--brand-border);
+      background: var(--brand-surface);
+      color: var(--brand-text);
+      border-radius: 999px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .service-chip:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .service-chip.is-active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .service-card {
+      border: 1px solid var(--brand-border);
+      background: var(--brand-surface);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 320px;
+      position: relative;
+      z-index: 0;
+      backface-visibility: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--brand-primary) 45%, var(--brand-border));
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--brand-primary) 55%, var(--brand-border)),
+        0 14px 26px rgba(15, 23, 42, 0.1);
+      z-index: 2;
+    }
+
+    .services-cards-grid {
+      overflow: visible;
+      content-visibility: visible;
+      contain: none;
+    }
+
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+      color: var(--brand-primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 10px;
+      width: fit-content;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-list li {
+      display: flex;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--brand-muted);
+      line-height: 1.5;
+    }
+
+    .service-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      flex: 0 0 auto;
+    }
+
+    .service-go {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--brand-primary) 42%, transparent);
+      color: var(--brand-primary);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0 12px;
+      transition: all 0.18s ease;
+    }
+
+    .service-go:hover {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .services-empty {
+      border: 1px dashed var(--brand-border);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--brand-surface) 92%, var(--brand-surface-soft));
+      color: var(--brand-muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .services-shell {
+        width: min(1240px, calc(100% - 16px));
+      }
+
+      .services-hero {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+    <header class="site-header-placeholder"></header>
+
+    <main class="services-shell flex-1" data-services-page data-page-title-en="Services Hub - Nexa Build" data-page-title-ar="مركز الخدمات - نيكسا بيلد">
+      <section class="services-hero mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white/85 dark:bg-slate-900/70 border border-white/60 px-3 py-1 text-xs font-black tracking-wide text-primary" data-i18n-en="Integrated Delivery Model" data-i18n-ar="نموذج تسليم متكامل">Integrated Delivery Model</span>
+
+            <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-[-0.03em]" data-i18n-en="One Services Hub for Construction, Finishing, and Maintenance" data-i18n-ar="مركز خدمات متكامل للمقاولات والتشطيبات والصيانة">One Services Hub for Construction, Finishing, and Maintenance</h1>
+
+            <p class="text-sm md:text-lg leading-8 text-slate-600 dark:text-slate-300 max-w-2xl" data-i18n-en="Choose the service category that fits your objective, and we will instantly show you real project cases with measurable outcomes, before-and-after transformation, and delivery speed." data-i18n-ar="اختر قسم الخدمة المناسب لهدفك، وسنعرض لك فورًا حالات مشاريع حقيقية بنتائج قابلة للقياس وتحول قبل/بعد وسرعة تنفيذ واضحة.">Choose the service category that fits your objective, and we will instantly show you real project cases with measurable outcomes, before-and-after transformation, and delivery speed.</p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="contact_us_and_social_media.html" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-bold hover:opacity-90 transition-opacity" data-i18n-en="Request Project Consultation" data-i18n-ar="اطلب استشارة للمشروع">Request Project Consultation</a>
+              <a href="#services-catalog" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold hover:border-primary hover:text-primary transition-colors" data-i18n-en="Browse Service Categories" data-i18n-ar="استعرض أقسام الخدمات">Browse Service Categories</a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 px-3 py-3">
+                <p class="text-xl font-black text-primary">48h</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300" data-i18n-en="Avg. Initial Response" data-i18n-ar="متوسط الاستجابة الأولية">Avg. Initial Response</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 px-3 py-3">
+                <p class="text-xl font-black text-primary">210+</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300" data-i18n-en="Delivered Projects" data-i18n-ar="مشروع تم تسليمه">Delivered Projects</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 px-3 py-3">
+                <p class="text-xl font-black text-primary">98%</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300" data-i18n-en="Client Retention" data-i18n-ar="استمرارية العملاء">Client Retention</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/70 dark:border-slate-700 shadow-xl bg-white/80 dark:bg-slate-900/40">
+              <img src="assets/projects/services-hub.svg" alt="Integrated contracting service categories visual" loading="eager" decoding="async" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-catalog" class="mb-6">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/40 p-4 md:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+            <div class="flex flex-col gap-2">
+              <h2 class="text-2xl md:text-3xl font-black tracking-[-0.02em]" data-i18n-en="Service Categories" data-i18n-ar="أقسام الخدمات">Service Categories</h2>
+              <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-3xl" data-i18n-en="Select a category or search by keyword. Each service card takes the user directly to matched projects with advanced filtering." data-i18n-ar="اختر القسم المناسب أو ابحث بكلمة مفتاحية. كل بطاقة خدمة تنقلك مباشرة إلى المشاريع المطابقة مع فلترة متقدمة.">Select a category or search by keyword. Each service card takes the user directly to matched projects with advanced filtering.</p>
+            </div>
+
+            <label class="w-full lg:w-[320px]">
+              <span class="sr-only">Search services</span>
+              <input id="services-search" type="search" class="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 text-sm text-slate-800 dark:text-slate-100 focus:border-primary focus:ring-primary" data-ph-en="Search service, scope, or deliverable..." data-ph-ar="ابحث عن خدمة أو نطاق عمل أو مخرجات..." placeholder="Search service, scope, or deliverable..."/>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button class="service-chip is-active" type="button" data-service-filter="all" data-i18n-en="All Categories" data-i18n-ar="كل الأقسام">All Categories</button>
+            <button class="service-chip" type="button" data-service-filter="maintenance" data-i18n-en="Maintenance" data-i18n-ar="الصيانة">Maintenance</button>
+            <button class="service-chip" type="button" data-service-filter="finishing" data-i18n-en="Finishing" data-i18n-ar="التشطيبات">Finishing</button>
+            <button class="service-chip" type="button" data-service-filter="construction" data-i18n-en="Construction" data-i18n-ar="المقاولات">Construction</button>
+            <button class="service-chip" type="button" data-service-filter="mep" data-i18n-en="MEP" data-i18n-ar="الأعمال الكهروميكانيكية">MEP</button>
+            <button class="service-chip" type="button" data-service-filter="renovation" data-i18n-en="Renovation" data-i18n-ar="التجديد">Renovation</button>
+          </div>
+
+          <p id="services-match" class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-5" data-i18n-en="8 services match your current filters." data-i18n-ar="يوجد 8 خدمات مطابقة للفلاتر الحالية.">8 services match your current filters.</p>
+
+          <div id="services-empty" class="services-empty mb-5" hidden data-i18n-en="No services matched the selected filters. Try another keyword or category." data-i18n-ar="لا توجد خدمات مطابقة للفلاتر الحالية. جرّب قسمًا أو كلمة بحث مختلفة.">No services matched the selected filters. Try another keyword or category.</div>
+
+          <div class="services-cards-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="service-card" data-service-card data-category="maintenance" data-service="preventive-maintenance" data-tags="preventive maintenance hvac electrical plumbing plan">
+              <span class="service-badge" data-i18n-en="Maintenance" data-i18n-ar="الصيانة">Maintenance</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Preventive Maintenance Programs" data-i18n-ar="برامج الصيانة الوقائية">Preventive Maintenance Programs</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Annual and quarterly plans that reduce emergency downtime and protect all critical systems in commercial and residential assets." data-i18n-ar="خطط سنوية وربع سنوية تقلل التوقفات الطارئة وتحمي الأنظمة الحيوية في الأصول التجارية والسكنية.">Annual and quarterly plans that reduce emergency downtime and protect all critical systems in commercial and residential assets.</p>
+              <ul class="service-list">
+                <li data-i18n-en="HVAC, power panels, and plumbing checks" data-i18n-ar="فحص أنظمة التكييف ولوحات الكهرباء وشبكات السباكة">HVAC, power panels, and plumbing checks</li>
+                <li data-i18n-en="SLA-driven reporting and response dashboard" data-i18n-ar="تقارير دورية ولوحة متابعة بمستويات خدمة واضحة">SLA-driven reporting and response dashboard</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="maintenance" data-service="emergency-response" data-tags="emergency response breakdown repair rapid intervention">
+              <span class="service-badge" data-i18n-en="Maintenance" data-i18n-ar="الصيانة">Maintenance</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Emergency Response & Recovery" data-i18n-ar="الاستجابة الطارئة والتعافي">Emergency Response & Recovery</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Rapid intervention teams for urgent failures in buildings, mechanical systems, or operational infrastructure." data-i18n-ar="فرق تدخل سريع للأعطال الحرجة في المباني والأنظمة الميكانيكية والبنية التشغيلية.">Rapid intervention teams for urgent failures in buildings, mechanical systems, or operational infrastructure.</p>
+              <ul class="service-list">
+                <li data-i18n-en="24/7 dispatch with root-cause diagnostics" data-i18n-ar="تحرك على مدار الساعة مع تشخيص سبب العطل">24/7 dispatch with root-cause diagnostics</li>
+                <li data-i18n-en="Restoration plan to secure business continuity" data-i18n-ar="خطة استعادة تضمن استمرارية التشغيل">Restoration plan to secure business continuity</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="finishing" data-service="premium-fitout" data-tags="premium fitout interior finishing corporate retail">
+              <span class="service-badge" data-i18n-en="Finishing" data-i18n-ar="التشطيبات">Finishing</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Premium Interior Fit-Out" data-i18n-ar="التشطيب الداخلي الفاخر">Premium Interior Fit-Out</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Full finishing execution for offices, showrooms, and hospitality spaces with engineered quality control." data-i18n-ar="تنفيذ تشطيب متكامل للمكاتب والمعارض والضيافة مع رقابة جودة هندسية دقيقة.">Full finishing execution for offices, showrooms, and hospitality spaces with engineered quality control.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Material mockups and approval workflow" data-i18n-ar="نماذج خامات واعتماد منهجي قبل التنفيذ">Material mockups and approval workflow</li>
+                <li data-i18n-en="Program-based delivery with progress milestones" data-i18n-ar="تسليم مرحلي وفق برنامج زمني واضح">Program-based delivery with progress milestones</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="finishing" data-service="gypsum-ceiling" data-tags="gypsum ceiling decorative lighting acoustic">
+              <span class="service-badge" data-i18n-en="Finishing" data-i18n-ar="التشطيبات">Finishing</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Gypsum, Ceiling & Lighting" data-i18n-ar="الجبس والأسقف والإضاءة">Gypsum, Ceiling & Lighting</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Architectural ceiling systems that combine acoustic comfort, lighting performance, and premium visual identity." data-i18n-ar="أنظمة أسقف معمارية تجمع بين الراحة الصوتية وكفاءة الإضاءة والهوية البصرية الراقية.">Architectural ceiling systems that combine acoustic comfort, lighting performance, and premium visual identity.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Smart lighting channels and concealed details" data-i18n-ar="مسارات إضاءة ذكية وتفاصيل مخفية عالية الدقة">Smart lighting channels and concealed details</li>
+                <li data-i18n-en="Acoustic-ready solutions for public spaces" data-i18n-ar="حلول عزل صوتي للمساحات العامة والمكتبية">Acoustic-ready solutions for public spaces</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="construction" data-service="light-construction" data-tags="light construction expansion civil works structure">
+              <span class="service-badge" data-i18n-en="Construction" data-i18n-ar="المقاولات">Construction</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Light Construction & Expansion" data-i18n-ar="المقاولات الخفيفة والتوسعات">Light Construction & Expansion</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Fast-track structural scope for villas, retail units, and operational facilities without workflow disruption." data-i18n-ar="تنفيذ سريع لأعمال التوسعات والإنشاءات الخفيفة في الفلل والوحدات التجارية والمرافق التشغيلية دون تعطيل الأعمال.">Fast-track structural scope for villas, retail units, and operational facilities without workflow disruption.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Site mobilization with staged delivery plans" data-i18n-ar="تجهيز الموقع بخطط تنفيذ مرحلية">Site mobilization with staged delivery plans</li>
+                <li data-i18n-en="Quality checkpoints for structural safety" data-i18n-ar="نقاط ضبط جودة لضمان السلامة الإنشائية">Quality checkpoints for structural safety</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="construction" data-service="facade-repair" data-tags="facade repair concrete restoration waterproofing">
+              <span class="service-badge" data-i18n-en="Construction" data-i18n-ar="المقاولات">Construction</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Facade & Concrete Rehabilitation" data-i18n-ar="تأهيل الواجهات ومعالجة الخرسانة">Facade & Concrete Rehabilitation</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Repair programs for facade distress, cracks, and moisture penetration with long-term durability standards." data-i18n-ar="برامج معالجة احترافية لتشققات الواجهات ونفاذ الرطوبة مع معايير متانة طويلة المدى.">Repair programs for facade distress, cracks, and moisture penetration with long-term durability standards.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Diagnostic surveys and defect mapping" data-i18n-ar="مسح فني وتشخيص شامل وتحديد مواقع العيوب">Diagnostic surveys and defect mapping</li>
+                <li data-i18n-en="Protective coatings and envelope upgrades" data-i18n-ar="طبقات حماية وتطوير كامل لغلاف المبنى الخارجي">Protective coatings and envelope upgrades</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="mep" data-service="mep-integration" data-tags="mep integration coordination hvac electrical plumbing">
+              <span class="service-badge" data-i18n-en="MEP" data-i18n-ar="الأعمال الكهروميكانيكية">MEP</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="MEP Integration & Commissioning" data-i18n-ar="تكامل أعمال MEP والتشغيل">MEP Integration & Commissioning</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Coordination and commissioning between HVAC, electrical, and plumbing systems to prevent costly conflicts." data-i18n-ar="تنسيق وتشغيل متكامل بين أنظمة التكييف والكهرباء والسباكة لمنع التعارضات المكلفة أثناء التنفيذ.">Coordination and commissioning between HVAC, electrical, and plumbing systems to prevent costly conflicts.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Clash-free coordination and sequence planning" data-i18n-ar="تنسيق بدون تعارضات وخطة تسلسل تنفيذ واضحة">Clash-free coordination and sequence planning</li>
+                <li data-i18n-en="Final testing, balancing, and handover" data-i18n-ar="اختبارات نهائية ومعايرة وتسليم احترافي">Final testing, balancing, and handover</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+
+            <article class="service-card" data-service-card data-category="renovation" data-service="renovation-redesign" data-tags="renovation redesign value engineering interior upgrade">
+              <span class="service-badge" data-i18n-en="Renovation" data-i18n-ar="التجديد">Renovation</span>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white" data-i18n-en="Renovation & Value Redesign" data-i18n-ar="التجديد وإعادة التصميم القيمي">Renovation & Value Redesign</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-7" data-i18n-en="Reposition outdated spaces into market-ready assets with updated layouts, finishes, and optimized functionality." data-i18n-ar="تحويل المساحات القديمة إلى أصول جاهزة للسوق عبر تطوير التخطيط والتشطيبات ورفع كفاءة الاستخدام.">Reposition outdated spaces into market-ready assets with updated layouts, finishes, and optimized functionality.</p>
+              <ul class="service-list">
+                <li data-i18n-en="Budget-aligned upgrade scenarios" data-i18n-ar="سيناريوهات تطوير متوافقة مع الميزانية">Budget-aligned upgrade scenarios</li>
+                <li data-i18n-en="Fast return-focused renovation cycles" data-i18n-ar="دورات تجديد سريعة بعائد استثماري واضح">Fast return-focused renovation cycles</li>
+              </ul>
+              <a class="service-go" data-service-link href="project_portfolio_showcase.html" data-i18n-en="View Related Projects" data-i18n-ar="عرض المشاريع المرتبطة">View Related Projects</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/75 dark:bg-slate-900/40 p-6">
+        <h2 class="text-2xl font-black mb-5" data-i18n-en="Execution Framework" data-i18n-ar="منهجية التنفيذ">Execution Framework</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <p class="text-xs font-black text-primary mb-1" data-i18n-en="Step 01" data-i18n-ar="الخطوة 01">Step 01</p>
+            <h3 class="font-bold mb-2" data-i18n-en="Audit & Scope" data-i18n-ar="المعاينة وتحديد النطاق">Audit & Scope</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n-en="Technical assessment, KPI targets, and baseline report." data-i18n-ar="تقييم فني شامل وتحديد مؤشرات الأداء وتقرير الوضع الحالي.">Technical assessment, KPI targets, and baseline report.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <p class="text-xs font-black text-primary mb-1" data-i18n-en="Step 02" data-i18n-ar="الخطوة 02">Step 02</p>
+            <h3 class="font-bold mb-2" data-i18n-en="Plan & Budget" data-i18n-ar="الخطة والميزانية">Plan & Budget</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n-en="Program schedule, material strategy, and approved commercial model." data-i18n-ar="برنامج زمني واستراتيجية خامات ونموذج مالي معتمد قبل التنفيذ.">Program schedule, material strategy, and approved commercial model.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <p class="text-xs font-black text-primary mb-1" data-i18n-en="Step 03" data-i18n-ar="الخطوة 03">Step 03</p>
+            <h3 class="font-bold mb-2" data-i18n-en="Execute & Control" data-i18n-ar="التنفيذ وضبط الجودة">Execute & Control</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n-en="Site delivery with safety controls and weekly progress governance." data-i18n-ar="تنفيذ ميداني بمعايير سلامة وضبط جودة ومتابعة أسبوعية دقيقة.">Site delivery with safety controls and weekly progress governance.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <p class="text-xs font-black text-primary mb-1" data-i18n-en="Step 04" data-i18n-ar="الخطوة 04">Step 04</p>
+            <h3 class="font-bold mb-2" data-i18n-en="Handover & Support" data-i18n-ar="التسليم والدعم">Handover & Support</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n-en="Operational handover, documentation, and post-delivery support cycle." data-i18n-ar="تسليم تشغيلي موثق ودعم مستمر بعد التنفيذ لضمان الاستدامة.">Operational handover, documentation, and post-delivery support cycle.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 to-transparent p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black mb-2" data-i18n-en="Need a tailored service mix for your next project?" data-i18n-ar="تحتاج مزيج خدمات مخصص لمشروعك القادم؟">Need a tailored service mix for your next project?</h2>
+          <p class="text-slate-600 dark:text-slate-300" data-i18n-en="We can combine construction, fit-out, MEP, and maintenance scopes into one accountable delivery contract." data-i18n-ar="نقدر نجمع المقاولات والتشطيبات وأعمال MEP والصيانة في عقد تنفيذ واحد بمسؤولية كاملة.">We can combine construction, fit-out, MEP, and maintenance scopes into one accountable delivery contract.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="contact_us_and_social_media.html" class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg bg-primary text-white font-bold text-sm hover:opacity-90" data-i18n-en="Talk to Project Consultant" data-i18n-ar="تحدث مع مستشار المشاريع">Talk to Project Consultant</a>
+          <a href="project_portfolio_showcase.html" class="inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-primary hover:text-primary" data-i18n-en="View Full Portfolio" data-i18n-ar="عرض معرض المشاريع الكامل">View Full Portfolio</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-7 px-4 text-center text-sm text-slate-500 dark:text-slate-400" data-i18n-en="© 2026 Nexa Build. All rights reserved." data-i18n-ar="© 2026 نيكسا بيلد. جميع الحقوق محفوظة.">© 2026 Nexa Build. All rights reserved.</footer>
+  </div>
+
+  <script defer src="shared/site.js"></script>
+  <script defer src="shared/services-projects.js"></script>
+</body>
+</html>
+
+
